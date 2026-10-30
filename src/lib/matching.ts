@@ -65,7 +65,7 @@ export async function fetchMatchesForUser(currentUserId: string): Promise<Matche
   // 3. Fetch candidate profiles
   const { data: profiles, error: pError } = await supabase
     .from("profiles")
-    .select("id, full_name, headline, avatar_url, rating_avg, rating_count, to_credits, availability")
+    .select("*")
     .in("id", candidateUserIds);
 
   if (pError || !profiles) return [];
