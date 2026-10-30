@@ -73,8 +73,10 @@ export function AppHeader() {
               <DropdownMenuItem asChild>
                 <Link to="/dashboard"><LayoutDashboard className="mr-2 h-4 w-4" />Dashboard</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem disabled>
-                <UserIcon className="mr-2 h-4 w-4" />Profile (coming soon)
+              <DropdownMenuItem asChild>
+                <Link to="/profile">
+                  <UserIcon className="mr-2 h-4 w-4" />Profile & Skills
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={signOut} className="text-destructive focus:text-destructive">
