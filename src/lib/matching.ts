@@ -112,6 +112,8 @@ export async function fetchMatchesForUser(currentUserId: string): Promise<Matche
 
     // 4. Availability overlap (weight 0.10)
     const availabilityScore = prof.availability ? 90 : 70;
+    availability: (prof as any).availability || "Flexible",
+
 
     // 5. Trust / Reputation (weight 0.10)
     const trustScore = prof.rating_count > 0 ? Math.min(100, Math.round((prof.rating_avg / 5) * 100)) : 80;
