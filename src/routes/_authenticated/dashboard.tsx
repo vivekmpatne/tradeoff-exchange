@@ -52,7 +52,7 @@ function Dashboard() {
 }
 
 function Stat({ icon, label, value, hint, loading, accent }: {
-  icon: ReactNode; label: string; value?: number | string; hint?: string; loading: boolean; accent?: boolean;
+  icon: ReactNode; label: string; value?: number | string | undefined; hint?: string | undefined; loading: boolean; accent?: boolean;
 }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
