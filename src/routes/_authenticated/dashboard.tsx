@@ -123,22 +123,26 @@ function Dashboard() {
         </div>
       </div>
 
-      <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border bg-card p-8 shadow-sm sm:flex-row sm:items-center">
+            <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border bg-card p-8 shadow-sm sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
             <Sparkles className="h-6 w-6" />
           </span>
           <div>
-            <h2 className="text-lg font-bold">Ready for reciprocal matches?</h2>
-            <p className="text-sm text-muted-foreground">Phase 3 Matching Engine will automatically connect complementary teachers & learners.</p>
+            <h2 className="text-lg font-bold">Discover Your Reciprocal Matches</h2>
+            <p className="text-sm text-muted-foreground">
+              Our matching engine connects your skills with complementary teachers and learners in the network.
+            </p>
           </div>
         </div>
-        <Button variant="outline" asChild>
-          <Link to="/profile">
-            Review Skills <ArrowRight className="ml-2 h-4 w-4" />
+        <Button asChild>
+          <Link to="/matches">
+            View Matches <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
       </section>
+
+      
     </main>
   );
 }
