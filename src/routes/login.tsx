@@ -4,8 +4,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/auth/Field";
 import { supabase } from "@/integrations/supabase/client";
 import { loginSchema } from "@/lib/auth-schemas";
 import { safeRedirect } from "@/lib/auth";
@@ -69,15 +68,5 @@ function LoginPage() {
         </Button>
       </form>
     </AuthShell>
-  );
-}
-
-export function Field({ id, label, error, ...props }: { id: string; label: string; error?: string } & React.ComponentProps<"input">) {
-  return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      <Input id={id} name={id} aria-invalid={!!error} className="h-11 bg-card" {...props} />
-      {error && <p className="text-xs text-destructive">{error}</p>}
-    </div>
   );
 }

@@ -5,7 +5,7 @@ import { AuthShell } from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { registerSchema } from "@/lib/auth-schemas";
-import { Field } from "./login";
+import { Field } from "@/components/auth/Field";
 
 export const Route = createFileRoute("/register")({
   head: () => ({

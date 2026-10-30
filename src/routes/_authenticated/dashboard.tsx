@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Coins, GraduationCap, Sparkles, Star } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -51,7 +52,7 @@ function Dashboard() {
 }
 
 function Stat({ icon, label, value, hint, loading, accent }: {
-  icon: React.ReactNode; label: string; value?: number | string; hint?: string; loading: boolean; accent?: boolean;
+  icon: ReactNode; label: string; value?: number | string; hint?: string; loading: boolean; accent?: boolean;
 }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
