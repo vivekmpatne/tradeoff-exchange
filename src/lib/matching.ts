@@ -10,7 +10,7 @@ export interface MatchedUser {
   toCredits: number;
   availability: string | null;
   matchScore: number;
-  isReciprocal: boolean; // Both can teach what the other wants
+  isReciprocal: boolean;
   theyCanTeachYou: string[];
   youCanTeachThem: string[];
   explanation: string;
@@ -72,7 +72,7 @@ export async function fetchMatchesForUser(currentUserId: string): Promise<Matche
 
   const matches: MatchedUser[] = [];
 
-  for (const prof of profiles) {
+  for (const prof of (profiles as any[])) {
     const candidateSkills = otherUsersMap.get(prof.id);
     if (!candidateSkills) continue;
 
@@ -112,8 +112,6 @@ export async function fetchMatchesForUser(currentUserId: string): Promise<Matche
 
     // 4. Availability overlap (weight 0.10)
     const availabilityScore = prof.availability ? 90 : 70;
-    availability: (prof as any).availability || "Flexible",
-
 
     // 5. Trust / Reputation (weight 0.10)
     const trustScore = prof.rating_count > 0 ? Math.min(100, Math.round((prof.rating_avg / 5) * 100)) : 80;
@@ -145,7 +143,7 @@ export async function fetchMatchesForUser(currentUserId: string): Promise<Matche
       id: prof.id,
       fullName: prof.full_name,
       headline: prof.headline,
-      avatarUrl: prof.avatarUrl ?? null,
+      avatarUrl: prof.avatar_url ?? null,
       ratingAvg: Number(prof.rating_avg) || 5.0,
       ratingCount: prof.rating_count || 0,
       toCredits: prof.to_credits || 0,
