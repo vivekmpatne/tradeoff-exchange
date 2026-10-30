@@ -24,10 +24,12 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
+type Errors = Partial<Record<"email"|"password"|"form", string>>;
+
 function LoginPage() {
   const { redirect } = Route.useSearch();
   const navigate = useNavigate();
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -35,7 +37,7 @@ function LoginPage() {
     const fd = new FormData(e.currentTarget);
     const parsed = loginSchema.safeParse(Object.fromEntries(fd));
     if (!parsed.success) {
-      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], i.message])));
+      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])) as Errors);
       return;
     }
     setErrors({});

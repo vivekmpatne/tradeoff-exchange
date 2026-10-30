@@ -19,8 +19,10 @@ export const Route = createFileRoute("/register")({
   component: RegisterPage,
 });
 
+type Errors = Partial<Record<"fullName"|"email"|"password"|"confirmPassword"|"form", string>>;
+
 function RegisterPage() {
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
@@ -28,7 +30,7 @@ function RegisterPage() {
     e.preventDefault();
     const parsed = registerSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
     if (!parsed.success) {
-      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], i.message])));
+      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])) as Errors);
       return;
     }
     setErrors({});
