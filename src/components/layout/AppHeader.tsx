@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Coins, LayoutDashboard, LogOut, User as UserIcon } from "lucide-react";
+import { Coins, LayoutDashboard, LogOut, User as UserIcon, Sparkles } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -38,7 +38,34 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Logo to="/dashboard" />
+        <div className="flex items-center gap-6">
+          <Logo to="/dashboard" />
+          <nav className="hidden items-center gap-1 sm:flex">
+            <Link
+              to="/dashboard"
+              className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
+            >
+              Dashboard
+            </Link>
+            <Link
+              to="/matches"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              Find Matches
+            </Link>
+            <Link
+              to="/profile"
+              className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
+            >
+              My Skills
+            </Link>
+          </nav>
+        </div>
+
         <div className="flex items-center gap-3">
           {isLoading ? (
             <Skeleton className="h-8 w-20 rounded-full" />
@@ -71,16 +98,27 @@ export function AppHeader() {
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link to="/dashboard"><LayoutDashboard className="mr-2 h-4 w-4" />Dashboard</Link>
+                <Link to="/dashboard">
+                  <LayoutDashboard className="mr-2 h-4 w-4" />
+                  Dashboard
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/matches">
+                  <Sparkles className="mr-2 h-4 w-4 text-primary" />
+                  Find Matches
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/profile">
-                  <UserIcon className="mr-2 h-4 w-4" />Profile & Skills
+                  <UserIcon className="mr-2 h-4 w-4" />
+                  Profile & Skills
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={signOut} className="text-destructive focus:text-destructive">
-                <LogOut className="mr-2 h-4 w-4" />Sign out
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign out
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
