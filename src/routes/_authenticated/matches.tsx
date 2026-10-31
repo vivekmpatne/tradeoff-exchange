@@ -10,7 +10,6 @@ import {
   Calendar, 
   GraduationCap, 
   BookOpen, 
-  ArrowRight,
   Filter
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
