@@ -14,6 +14,80 @@ export type Database = {
   }
   public: {
     Tables: {
+      exchange_requests: {
+        Row: {
+          created_at: string
+          duration_minutes: number
+          exchange_type: string
+          id: string
+          message: string | null
+          offered_skill_id: string | null
+          proposed_at: string | null
+          provider_id: string
+          requester_id: string
+          skill_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          duration_minutes?: number
+          exchange_type?: string
+          id?: string
+          message?: string | null
+          offered_skill_id?: string | null
+          proposed_at?: string | null
+          provider_id: string
+          requester_id: string
+          skill_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          duration_minutes?: number
+          exchange_type?: string
+          id?: string
+          message?: string | null
+          offered_skill_id?: string | null
+          proposed_at?: string | null
+          provider_id?: string
+          requester_id?: string
+          skill_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exchange_requests_offered_skill_id_fkey"
+            columns: ["offered_skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exchange_requests_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exchange_requests_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exchange_requests_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           availability: string | null
