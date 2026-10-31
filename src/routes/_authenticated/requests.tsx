@@ -1,3 +1,4 @@
+import { CompleteReviewDialog } from "@/components/exchange/CompleteReviewDialog";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -107,6 +108,16 @@ function RequestCard({ r, incoming }: { r: ExchangeRequest; incoming: boolean })
       {r.message && <p className="mt-3 rounded-lg bg-secondary/60 p-3 text-sm">{r.message}</p>}
 
       <div className="mt-4 flex justify-end gap-2">
+
+        {/* Agar request accepted hai toh Learner session complete & review kar sake */}
+        {r.status === "accepted" && !incoming && (
+          <CompleteReviewDialog
+            request={r}
+            onComplete={() => qc.invalidateQueries({ queryKey: ["requests"] })}
+          />
+        )}
+
+        
         {incoming && r.status === "pending" && (
           <>
             <Button size="sm" variant="outline" disabled={m.isPending} onClick={() => m.mutate("declined")}>Decline</Button>
