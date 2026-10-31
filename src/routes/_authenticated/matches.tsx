@@ -20,6 +20,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/lib/auth";
 import { fetchMatchesForUser, MatchedUser } from "@/lib/matching";
+import { RequestExchangeDialog } from "@/components/exchange/RequestExchangeDialog";
 
 export const Route = createFileRoute("/_authenticated/matches")({
   head: () => ({
@@ -259,11 +260,7 @@ function MatchCard({ match }: { match: MatchedUser }) {
 
       {/* Actions */}
       <div className="mt-5 flex items-center justify-end gap-2 pt-2 border-t border-border">
-        <Button size="sm" className="w-full sm:w-auto" asChild>
-          <Link to="/profile">
-            Request Exchange <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-          </Link>
-        </Button>
+        <RequestExchangeDialog match={match} />
       </div>
     </div>
   );
