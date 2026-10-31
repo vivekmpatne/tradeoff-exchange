@@ -13,6 +13,10 @@ export interface MatchedUser {
   isReciprocal: boolean;
   theyCanTeachYou: string[];
   youCanTeachThem: string[];
+  /** All skills this partner teaches (requestable) */
+  teachOptions: { id: string; name: string }[];
+  /** Skills the current user teaches (offerable in a reciprocal swap) */
+  offerOptions: { id: string; name: string }[];
   explanation: string;
 }
 
@@ -152,6 +156,8 @@ export async function fetchMatchesForUser(currentUserId: string): Promise<Matche
       isReciprocal,
       theyCanTeachYou,
       youCanTeachThem,
+      teachOptions: candidateSkills.teach.map((s) => ({ id: s.skills.id, name: s.skills.name })),
+      offerOptions: myTeachSkills.map((s) => ({ id: s.skills.id, name: s.skills.name })),
       explanation,
     });
   }
