@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { Coins, Inbox, LayoutDashboard, LogOut, User as UserIcon, Sparkles } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Coins, Inbox, LayoutDashboard, LogOut, User as UserIcon, Sparkles, Bell, Wallet } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -14,6 +14,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useProfile } from "@/lib/auth";
+import { fetchMyNotifications, markNotificationAsRead } from "@/lib/notifications";
 
 function initials(name: string, email: string) {
   const src = name.trim() || email;
@@ -25,6 +26,14 @@ export function AppHeader() {
   const { data: profile, isLoading } = useProfile();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+
+  const { data: notifications = [] } = useQuery({
+    queryKey: ["notifications"],
+    queryFn: fetchMyNotifications,
+    enabled: !!user,
+  });
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   async function signOut() {
     await queryClient.cancelQueries();
@@ -64,6 +73,13 @@ export function AppHeader() {
               Requests
             </Link>
             <Link
+              to="/wallet"
+              className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
+            >
+              Wallet
+            </Link>
+            <Link
               to="/profile"
               className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
               activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
@@ -74,18 +90,57 @@ export function AppHeader() {
         </div>
 
         <div className="flex items-center gap-3">
+          {/* Notification Bell Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="relative rounded-full p-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition outline-none"
+              aria-label="Notifications"
+            >
+              <Bell className="h-5 w-5" />
+              {unreadCount > 0 && (
+                <span className="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-primary" />
+              )}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80 p-2">
+              <DropdownMenuLabel className="font-semibold text-sm">Notifications</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {notifications.length === 0 ? (
+                <p className="py-4 text-center text-xs text-muted-foreground">No new notifications</p>
+              ) : (
+                <div className="max-h-64 overflow-y-auto space-y-1">
+                  {notifications.map((n) => (
+                    <div
+                      key={n.id}
+                      onClick={() => markNotificationAsRead(n.id)}
+                      className={`rounded-lg p-2.5 text-xs transition cursor-pointer ${
+                        n.read ? "bg-card text-muted-foreground" : "bg-primary/10 text-foreground font-medium"
+                      }`}
+                    >
+                      <p className="font-semibold">{n.title}</p>
+                      <p className="text-[11px] text-muted-foreground">{n.message}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* Credit Badge (Clickable to /wallet) */}
           {isLoading ? (
             <Skeleton className="h-8 w-20 rounded-full" />
           ) : (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1.5 text-sm font-semibold text-accent-foreground"
-              title="Your TO Credits"
+            <Link
+              to="/wallet"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1.5 text-sm font-semibold text-accent-foreground hover:opacity-90 transition"
+              title="View TO Wallet"
             >
               <Coins className="h-4 w-4" />
               {profile?.to_credits ?? 0}
               <span className="hidden font-medium sm:inline">TO</span>
-            </span>
+            </Link>
           )}
+
+          {/* User Account Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger
               className="rounded-full outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-ring"
@@ -120,6 +175,12 @@ export function AppHeader() {
                 <Link to="/requests">
                   <Inbox className="mr-2 h-4 w-4" />
                   Requests
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/wallet">
+                  <Wallet className="mr-2 h-4 w-4" />
+                  TO Wallet
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
