@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/auth/Field";
@@ -23,13 +23,14 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
-type Errors = Partial<Record<"email"|"password"|"form", string>>;
+type Errors = Partial<Record<"email" | "password" | "form", string>>;
 
 function LoginPage() {
   const { redirect } = Route.useSearch();
   const navigate = useNavigate();
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,20 +55,79 @@ function LoginPage() {
     navigate({ to: safeRedirect(redirect), replace: true });
   }
 
+  // 1-Click Demo Account Login
+  async function handleDemoLogin() {
+    setDemoBusy(true);
+    setErrors({});
+    const { error } = await supabase.auth.signInWithPassword({
+      email: "demo@tradeoff.app",
+      password: "TradeoffDemo@123",
+    });
+    setDemoBusy(false);
+    if (error) {
+      setErrors({ form: "Demo account not ready yet. Please register or run DB seed." });
+      return;
+    }
+    toast.success("Logged in as Demo Trader!");
+    navigate({ to: "/dashboard", replace: true });
+  }
+
   return (
     <AuthShell
       title="Welcome back"
       subtitle="Log in to continue trading skills."
-      footer={<>New to TRADEOFF? <Link to="/register" className="font-semibold text-primary hover:underline">Create an account</Link></>}
+      footer={
+        <>
+          New to TRADEOFF?{" "}
+          <Link to="/register" className="font-semibold text-primary hover:underline">
+            Create an account
+          </Link>
+        </>
+      }
     >
-      <form onSubmit={onSubmit} className="space-y-4" noValidate>
-        <Field id="email" label="Email" type="email" autoComplete="email" error={errors.email} />
-        <Field id="password" label="Password" type="password" autoComplete="current-password" error={errors.password} />
-        {errors.form && <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{errors.form}</p>}
-        <Button type="submit" className="h-11 w-full" disabled={busy}>
-          {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Log in
-        </Button>
-      </form>
+      <div className="space-y-4">
+        {/* Quick Demo Login Box */}
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-center">
+          <p className="text-xs font-medium text-muted-foreground mb-2">
+            Testing or College Viva Evaluation?
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full border-primary/30 text-primary hover:bg-primary hover:text-white transition font-medium"
+            disabled={busy || demoBusy}
+            onClick={handleDemoLogin}
+          >
+            {demoBusy ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="mr-2 h-4 w-4 text-primary" />
+            )}
+            ⚡ 1-Click Demo Login
+          </Button>
+        </div>
+
+        <div className="relative flex py-1 items-center">
+          <div className="flex-grow border-t border-border"></div>
+          <span className="flex-shrink mx-3 text-xs uppercase tracking-wider text-muted-foreground">
+            Or with email
+          </span>
+          <div className="flex-grow border-t border-border"></div>
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-4" noValidate>
+          <Field id="email" label="Email" type="email" autoComplete="email" error={errors.email} />
+          <Field id="password" label="Password" type="password" autoComplete="current-password" error={errors.password} />
+          {errors.form && (
+            <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {errors.form}
+            </p>
+          )}
+          <Button type="submit" className="h-11 w-full" disabled={busy || demoBusy}>
+            {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Log in
+          </Button>
+        </form>
+      </div>
     </AuthShell>
   );
 }
