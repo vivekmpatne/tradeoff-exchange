@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Coins, LayoutDashboard, LogOut, User as UserIcon, Sparkles } from "lucide-react";
+import { Coins, Inbox, LayoutDashboard, LogOut, User as UserIcon, Sparkles } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -57,6 +57,13 @@ export function AppHeader() {
               Find Matches
             </Link>
             <Link
+              to="/requests"
+              className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
+            >
+              Requests
+            </Link>
+            <Link
               to="/profile"
               className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition"
               activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
@@ -107,6 +114,12 @@ export function AppHeader() {
                 <Link to="/matches">
                   <Sparkles className="mr-2 h-4 w-4 text-primary" />
                   Find Matches
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/requests">
+                  <Inbox className="mr-2 h-4 w-4" />
+                  Requests
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
