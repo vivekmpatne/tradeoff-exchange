@@ -33,52 +33,19 @@ export async function fetchMyTransactions(): Promise<CreditTransaction[]> {
   return data as unknown as CreditTransaction[];
 }
 
-export async function submitReviewAndComplete(params: {
-  requestId: string;
-  revieweeId: string;
-  rating: number;
-  comment: string;
-  isCreditExchange: boolean;
-  providerId: string;
-  requesterId: string;
-}) {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not signed in");
+export function validateRating(rating: number): string | null {
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return "Rating must be between 1 and 5";
+  return null;
+}
 
-  // 1. Insert review
-  const { error: reviewErr } = await supabase.from("reviews" as any).insert({
-    request_id: params.requestId,
-    reviewer_id: user.id,
-    reviewee_id: params.revieweeId,
-    rating: params.rating,
-    comment: params.comment.trim() || null,
+/** Completes the session in one atomic database step (credit move + ledger + review + rating). */
+export async function submitReviewAndComplete(params: { requestId: string; rating: number; comment: string }) {
+  const err = validateRating(params.rating);
+  if (err) throw new Error(err);
+  const { error } = await supabase.rpc("complete_exchange", {
+    _request_id: params.requestId,
+    _rating: params.rating,
+    _comment: params.comment,
   });
-  if (reviewErr) throw reviewErr;
-
-  // 2. Mark request completed
-  const { error: reqErr } = await supabase
-    .from("exchange_requests")
-    .update({ status: "completed" })
-    .eq("id", params.requestId);
-  if (reqErr) throw reqErr;
-
-  // 3. If credit exchange, log ledger entry
-  if (params.isCreditExchange) {
-    await supabase.from("credit_transactions" as any).insert([
-      {
-        user_id: params.providerId,
-        amount: 1,
-        transaction_type: "session_earned",
-        reference_id: params.requestId,
-        description: "Earned 1 TO Credit for skill teaching session",
-      },
-      {
-        user_id: params.requesterId,
-        amount: -1,
-        transaction_type: "session_spent",
-        reference_id: params.requestId,
-        description: "Paid 1 TO Credit for skill learning session",
-      },
-    ]);
-  }
+  if (error) throw new Error(error.message);
 }

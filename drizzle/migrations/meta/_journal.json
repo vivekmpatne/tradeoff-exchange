@@ -15,6 +15,13 @@
       "when": 1793419753206,
       "tag": "0001_phase4_exchange_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793491743176,
+      "tag": "0002_phase5_complete_exchange",
+      "breakpoints": true
     }
   ]
 }

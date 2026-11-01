@@ -353,6 +353,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_exchange: {
+        Args: { _comment: string; _rating: number; _request_id: string }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
