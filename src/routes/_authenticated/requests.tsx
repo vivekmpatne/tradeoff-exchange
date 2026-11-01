@@ -78,6 +78,7 @@ function RequestsPage() {
 function RequestCard({ r, incoming }: { r: ExchangeRequest; incoming: boolean }) {
   const qc = useQueryClient();
   const other = incoming ? r.requester : r.provider;
+  const [reviewOpen, setReviewOpen] = useState(false);
   const m = useMutation({
     mutationFn: (s: ExchangeStatus) => updateRequestStatus(r.id, s),
     onSuccess: (_d, s) => { toast.success(`Request ${s}`); qc.invalidateQueries({ queryKey: ["requests"] }); },
@@ -108,16 +109,23 @@ function RequestCard({ r, incoming }: { r: ExchangeRequest; incoming: boolean })
       {r.message && <p className="mt-3 rounded-lg bg-secondary/60 p-3 text-sm">{r.message}</p>}
 
       <div className="mt-4 flex justify-end gap-2">
-
-        {/* Agar request accepted hai toh Learner session complete & review kar sake */}
         {r.status === "accepted" && !incoming && (
-          <CompleteReviewDialog
-            request={r}
-            onComplete={() => qc.invalidateQueries({ queryKey: ["requests"] })}
-          />
+          <>
+            <Button size="sm" onClick={() => setReviewOpen(true)}>Complete & review</Button>
+            <CompleteReviewDialog
+              open={reviewOpen}
+              onOpenChange={setReviewOpen}
+              requestId={r.id}
+              revieweeName={other?.full_name || "your partner"}
+              onSuccess={() => {
+                qc.invalidateQueries({ queryKey: ["requests"] });
+                qc.invalidateQueries({ queryKey: ["wallet-transactions"] });
+                qc.invalidateQueries({ queryKey: ["profile"] });
+              }}
+            />
+          </>
         )}
 
-        
         {incoming && r.status === "pending" && (
           <>
             <Button size="sm" variant="outline" disabled={m.isPending} onClick={() => m.mutate("declined")}>Decline</Button>

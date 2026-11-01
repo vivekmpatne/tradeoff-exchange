@@ -17,25 +17,11 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   requestId: string;
-  revieweeId: string;
   revieweeName: string;
-  isCreditExchange: boolean;
-  providerId: string;
-  requesterId: string;
   onSuccess: () => void;
 }
 
-export function CompleteReviewDialog({
-  open,
-  onOpenChange,
-  requestId,
-  revieweeId,
-  revieweeName,
-  isCreditExchange,
-  providerId,
-  requesterId,
-  onSuccess,
-}: Props) {
+export function CompleteReviewDialog({ open, onOpenChange, requestId, revieweeName, onSuccess }: Props) {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,15 +29,7 @@ export function CompleteReviewDialog({
   async function handleSubmit() {
     setBusy(true);
     try {
-      await submitReviewAndComplete({
-        requestId,
-        revieweeId,
-        rating,
-        comment,
-        isCreditExchange,
-        providerId,
-        requesterId,
-      });
+      await submitReviewAndComplete({ requestId, rating, comment });
       toast.success("Session completed and feedback submitted!");
       onOpenChange(false);
       onSuccess();
