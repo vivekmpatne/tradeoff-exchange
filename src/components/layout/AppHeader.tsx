@@ -27,10 +27,12 @@ export function AppHeader() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
+  const qc = useQueryClient();
   const { data: notifications = [] } = useQuery({
     queryKey: ["notifications"],
     queryFn: fetchMyNotifications,
     enabled: !!user,
+    refetchInterval: 30000,
   });
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -111,7 +113,11 @@ export function AppHeader() {
                   {notifications.map((n) => (
                     <div
                       key={n.id}
-                      onClick={() => markNotificationAsRead(n.id)}
+                      onClick={async () => {
+                        await markNotificationAsRead(n.id);
+                        qc.invalidateQueries({ queryKey: ["notifications"] });
+                        if (n.link) navigate({ to: n.link });
+                      }}
                       className={`rounded-lg p-2.5 text-xs transition cursor-pointer ${
                         n.read ? "bg-card text-muted-foreground" : "bg-primary/10 text-foreground font-medium"
                       }`}
