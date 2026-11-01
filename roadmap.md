@@ -12,8 +12,8 @@
 - [x] Tests (rating rule in app; double-pay, negative balance, self-review enforced in DB): no double credit, no negative balance, rating 1–5, no self-review
 
 ## Phase 6 — Notifications + Polish
-- [ ] Auto notifications on request created / accepted / declined / completed / reviewed (DB triggers)
-- [ ] Header bell with unread count, mark as read
+- [x] Auto notifications on request created / accepted / declined / completed / reviewed (DB triggers)
+- [x] Header bell with unread count, mark as read
 - [ ] Security tests: edit someone else's profile, change own credits — both must fail
 - [ ] Two-account end-to-end check
 - [ ] Design-decisions page for viva (edge cases)
