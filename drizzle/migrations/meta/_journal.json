@@ -29,6 +29,13 @@
       "when": 1793491837496,
       "tag": "0003_phase6_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797176728262,
+      "tag": "0004_restrict_reviews_user_skills_read",
+      "breakpoints": true
     }
   ]
 }
